@@ -26,7 +26,7 @@ pip install pyodbc python-dotenv
 
 ## 🔐 Step 1. Configure Database Connection
 
-Create a file named `.env` in the same directory as the script:
+Create a file named `.env` (you can copy from `.env_template`) in the same directory as the script:
 
 
 ### 💡 Example configurations
@@ -37,23 +37,13 @@ DB_DATABASE=YOUR_DATABASE_NAME
 DB_TRUSTED_CONNECTION=yes     # "yes" for Windows Auth, "no" for SQL Auth
 DB_USER=your_username         # only if DB_TRUSTED_CONNECTION=no
 DB_PASSWORD=your_password     # only if DB_TRUSTED_CONNECTION=no
+
+TABLE_NAMES=Orders,Customers,Products
 ```
 
 ---
 
-## 🧠 Step 2. Filter Tables (Optional)
-
-By default, the script reads **all tables** from all schemas.
-
-To limit to specific tables, edit this line in `read_db_structure.py`:
-
-```python
-TABLE_NAMES = ["Orders", "Customers", "Products"]
-```
-
----
-
-## 🏃 Step 3. Run the Script
+## 🏃 Step 2. Run the Script
 
 In your terminal:
 

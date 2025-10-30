@@ -15,8 +15,12 @@ DB_USER = os.getenv("DB_USER")
 DB_PASSWORD = os.getenv("DB_PASSWORD")
 DB_TRUSTED = os.getenv("DB_TRUSTED_CONNECTION", "yes").lower() in ("yes", "true", "1")
 
-# Example: specify table names (case-insensitive)
-TABLE_NAMES = []  # e.g. ["Customer", "Order", "Product"]
+# Read comma-separated table list from .env
+TABLE_NAMES = [
+    name.strip()
+    for name in os.getenv("TABLE_NAMES", "").split(",")
+    if name.strip()
+]
 
 # ======================================
 # CONNECTION STRING BUILDER
