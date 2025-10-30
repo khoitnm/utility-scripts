@@ -1,6 +1,7 @@
 import os
 import pyodbc
 import json
+from datetime import datetime
 from dotenv import load_dotenv
 
 # ======================================
@@ -21,6 +22,8 @@ TABLE_NAMES = [
     for name in os.getenv("TABLE_NAMES", "").split(",")
     if name.strip()
 ]
+
+LOG_FILE = os.getenv("LOG_FILE", "db_structure.log")  # Optional: can override via .env
 
 # ======================================
 # CONNECTION STRING BUILDER
@@ -134,12 +137,29 @@ def get_table_structure(cursor, table_names=None):
     return tables
 
 
+# ======================================
+# MAIN
+# ======================================
+
 def main():
     conn_str = build_connection_string()
     with pyodbc.connect(conn_str) as conn:
         cursor = conn.cursor()
         structure = get_table_structure(cursor, TABLE_NAMES)
-        print(json.dumps(structure, indent=4))
+
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        output = {
+            "timestamp": timestamp,
+            "server": DB_SERVER,
+            "database": DB_DATABASE,
+            "tables": structure,
+        }
+
+        # Write to log file
+        with open(LOG_FILE, "w", encoding="utf-8") as f:
+            json.dump(output, f, indent=4)
+
+        print(f"✅ Database structure written to {LOG_FILE}")
 
 
 if __name__ == "__main__":
