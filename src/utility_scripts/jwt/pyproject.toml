@@ -1,0 +1,43 @@
+[tool.poetry]
+# FIX for the "No file/folder found for package" warning:
+# Setting this to false tells Poetry to treat this project as a simple
+# collection of dependencies, not a traditional installable package.
+package-mode = false
+
+[build-system]
+# Standard build system for most Python projects
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# 1. Basic Metadata
+name = "jwt-parser-script"
+version = "0.1.0"
+description = "A simple Python script for decoding and verifying JSON Web Tokens."
+readme = "README.md"
+authors = [
+    {name = "Your Name", email = "you@example.com"},
+]
+keywords = ["jwt", "security", "utility"]
+
+# 2. Dependencies
+# Specify the packages your script needs to run.
+[tool.poetry.dependencies]
+python = "^3.10"
+PyJWT = "2.8.0"
+cryptography = ">=41.0.0"  # PyJWT requires cryptography for HS256 algorithm support
+
+# 3. Development/Tooling Dependencies (Optional but recommended)
+[tool.setuptools.packages]
+# If this were a full package, you'd list the modules/packages here.
+# For a single script, you might omit this or keep it simple.
+# find = {}
+
+[tool.mypy]
+# Optional: Configuration for the Mypy type checker
+# disallow_untyped_defs = true
+
+[tool.ruff]
+# Optional: Configuration for the Ruff linter/formatter
+line-length = 88
+target-version = "py310"

@@ -21,7 +21,7 @@ def copy_files_with_structure(source_root, dest_root, files_to_copy):
         )
 
         if not os.path.exists(abs_file_path):
-            print(f"⚠️ File not found: {abs_file_path}")
+            print(f"⚠️ File not found: {abs_file_path}: \n\tsource_root: {source_root}\n\tfile_path:{file_path}")
             continue
 
         # Calculate relative path (to preserve structure)
@@ -33,19 +33,21 @@ def copy_files_with_structure(source_root, dest_root, files_to_copy):
 
         # Copy the file
         shutil.copy2(abs_file_path, dest_path)
-        print(f"✅ Copied: {rel_path}")
+        print(f"✅ Copied: {dest_path}")
 
 
 if __name__ == "__main__":
     # Example usage
-    SOURCE_DIR = r"C:\Projects\ParentFolder"
-    DEST_DIR = r"C:\Backup\SelectedFiles"
+    SOURCE_DIR = r"C:\dev\core"
+    DEST_DIR = r"C:\tmp\core"
 
     # List of files you want to copy (relative to SOURCE_DIR)
     FILES_TO_COPY = [
-        "data/info.json",
-        "images/cars/car1.png",
-        "scripts/utils/helpers.py",
+        "EclipseProjects/PCCWeb/src/com/pointclickcare/mvc/clinical/care/chart/assess/CarePlanItemController.java",
+        "EclipseProjects/PCCWeb/WebRoot/admin/client/cp_careplans.jsp",
+        "EclipseProjects\PCCWeb\WebRoot\\admin\client\cp_careplans_rev.jsp",
+        "EclipseProjects\PCCClinical\src\com\pointclickcare\clinical\cp\domain\CreateCarePlanRule.java",
+        "EclipseProjects\PCCClinical\src.test\com\pointclickcare\clinical\cp\domain\CreateCarePlanRuleTest.java",
     ]
 
     copy_files_with_structure(SOURCE_DIR, DEST_DIR, FILES_TO_COPY)
