@@ -208,3 +208,6 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 /src/utility_scripts/generate_car_parts_gemini_api/.env.pri
+
+# Saved API calls with real tokens and client secrets; keep them local
+/src/api-call/
