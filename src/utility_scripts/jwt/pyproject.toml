@@ -24,7 +24,7 @@ keywords = ["jwt", "security", "utility"]
 # Specify the packages your script needs to run.
 [tool.poetry.dependencies]
 python = "^3.10"
-PyJWT = "2.8.0"
+PyJWT = "2.15.0"
 cryptography = ">=41.0.0"  # PyJWT requires cryptography for HS256 algorithm support
 
 # 3. Development/Tooling Dependencies (Optional but recommended)
